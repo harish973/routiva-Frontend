@@ -1,0 +1,52 @@
+@use '@fontsource-variable/inter';
+@use '@ionic/angular/css/core.css';
+@use '@ionic/angular/css/normalize.css';
+@use '@ionic/angular/css/structure.css';
+@use '@ionic/angular/css/typography.css';
+@use './app/design-system/tokens/tokens';
+@use './app/design-system/themes/ionic-theme';
+@use './app/design-system/animations/animations';
+
+html,
+body {
+  font-family: var(--rv-font-family);
+  color: var(--rv-text-primary);
+  background: var(--rv-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--rv-bg-gradient);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
+/* Smooth colour change when the theme switches; removed straight after. */
+html.theme-transition,
+html.theme-transition * {
+  transition:
+    background-color var(--rv-duration-screen) var(--rv-ease-standard),
+    color var(--rv-duration-screen) var(--rv-ease-standard),
+    border-color var(--rv-duration-screen) var(--rv-ease-standard) !important;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: var(--rv-letter-spacing-tight);
+  line-height: var(--rv-line-height-tight);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--rv-color-primary-strong);
+}
+
+.theme-dark a {
+  color: var(--rv-color-primary);
+}

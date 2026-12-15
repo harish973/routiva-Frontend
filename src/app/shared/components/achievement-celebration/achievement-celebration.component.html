@@ -1,0 +1,29 @@
+@if (gamification.pendingCelebration(); as achievement) {
+  <div class="backdrop" (click)="dismiss()" aria-hidden="true"></div>
+  <section
+    class="celebration"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="celebration-title"
+    aria-describedby="celebration-description"
+    (keydown.escape)="dismiss()"
+  >
+    <div class="celebration__badge" [attr.data-tier]="achievement.tier">
+      @for (particle of particles; track $index) {
+        <span
+          class="celebration__particle"
+          aria-hidden="true"
+          [style.--rv-burst-x]="particle.x"
+          [style.--rv-burst-y]="particle.y"
+          [style.animation-delay]="particle.delay"
+        ></span>
+      }
+      <ion-icon [name]="achievement.icon" aria-hidden="true" />
+    </div>
+    <p class="celebration__eyebrow">Achievement unlocked</p>
+    <h2 id="celebration-title" class="celebration__title">{{ achievement.title }}</h2>
+    <p id="celebration-description" class="celebration__description">{{ achievement.description }}</p>
+    <p class="celebration__xp">+{{ achievement.xpReward }} XP</p>
+    <button #dismissButton type="button" class="celebration__button" (click)="dismiss()">Nice!</button>
+  </section>
+}

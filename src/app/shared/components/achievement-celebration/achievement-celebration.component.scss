@@ -1,0 +1,100 @@
+@use 'tokens/mixins' as rv;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--rv-z-overlay);
+  background: rgba(4, 18, 13, 0.45);
+  animation: rv-fade-up var(--rv-duration-screen) var(--rv-ease-standard) both;
+}
+
+.celebration {
+  @include rv.glass('strong');
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: calc(var(--rv-z-overlay) + 1);
+  width: min(320px, calc(100vw - var(--rv-space-10)));
+  padding: var(--rv-space-8) var(--rv-space-6) var(--rv-space-6);
+  border-radius: var(--rv-radius-xl);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  animation: rv-pop var(--rv-duration-celebration) var(--rv-ease-emphasised) both;
+}
+
+.celebration__badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto var(--rv-space-4);
+  border-radius: 50%;
+  background: var(--rv-gradient-primary);
+  box-shadow: var(--rv-shadow-glow);
+  color: var(--rv-text-on-primary);
+  font-size: 40px;
+
+  &[data-tier='gold'] {
+    background: linear-gradient(135deg, #fde68a, #f59e0b);
+  }
+
+  &[data-tier='platinum'] {
+    background: linear-gradient(135deg, #e0f2fe, #a5b4fc);
+  }
+}
+
+.celebration__particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: var(--rv-color-primary);
+  animation: rv-burst var(--rv-duration-celebration) var(--rv-ease-standard) both;
+
+  &:nth-child(3n) {
+    background: var(--rv-color-warning);
+  }
+
+  &:nth-child(3n + 1) {
+    background: var(--rv-color-secondary);
+  }
+}
+
+.celebration__eyebrow {
+  @include rv.text-eyebrow;
+}
+
+.celebration__title {
+  margin-top: var(--rv-space-1);
+  font-size: var(--rv-font-size-xl);
+  font-weight: var(--rv-font-weight-bold);
+}
+
+.celebration__description {
+  margin-top: var(--rv-space-2);
+  color: var(--rv-text-secondary);
+}
+
+.celebration__xp {
+  margin-top: var(--rv-space-3);
+  font-weight: var(--rv-font-weight-bold);
+  color: var(--rv-color-primary-strong);
+}
+
+.celebration__button {
+  @include rv.reset-button;
+  @include rv.pressable;
+  @include rv.focus-ring;
+  width: 100%;
+  min-height: var(--rv-touch-target);
+  margin-top: var(--rv-space-5);
+  border-radius: var(--rv-radius-pill);
+  background: var(--rv-gradient-primary);
+  color: var(--rv-text-on-primary);
+  font-weight: var(--rv-font-weight-semibold);
+  box-shadow: var(--rv-shadow-glow);
+}

@@ -1,0 +1,60 @@
+// Global keyframes shared by components. Durations come from motion tokens,
+// which drop to 0 when the user prefers reduced motion.
+
+@keyframes rv-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rv-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rv-draw-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rv-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes rv-burst {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--rv-burst-x), var(--rv-burst-y)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.rv-animate-in {
+  animation: rv-fade-up var(--rv-duration-screen) var(--rv-ease-standard) both;
+}

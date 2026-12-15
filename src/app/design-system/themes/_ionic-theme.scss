@@ -1,0 +1,63 @@
+// Maps Routiva tokens onto Ionic's variables so Ionic infrastructure
+// (inputs, toggles, modals, toasts) picks up the Routiva look instead of
+// Ionic's default styling.
+
+:root {
+  --ion-font-family: var(--rv-font-family);
+  --ion-background-color: transparent;
+  --ion-text-color: var(--rv-text-primary);
+  --ion-border-color: var(--rv-border-subtle);
+  --ion-item-background: transparent;
+  --ion-toolbar-background: transparent;
+  --ion-safe-area-top: env(safe-area-inset-top);
+  --ion-safe-area-bottom: env(safe-area-inset-bottom);
+
+  --ion-color-primary: var(--rv-color-primary);
+  --ion-color-primary-rgb: 16, 185, 129;
+  --ion-color-primary-contrast: var(--rv-color-primary-contrast);
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--rv-color-primary-strong);
+  --ion-color-primary-tint: #34d399;
+
+  --ion-color-danger: var(--rv-color-danger);
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #dc2626;
+  --ion-color-danger-tint: #f87171;
+
+  --ion-color-warning: var(--rv-color-warning);
+  --ion-color-success: var(--rv-color-success);
+}
+
+:root.theme-dark {
+  --ion-color-primary-rgb: 52, 211, 153;
+  --ion-color-primary-contrast-rgb: 4, 18, 13;
+}
+
+ion-modal {
+  --background: var(--rv-surface-glass-strong);
+  --border-radius: var(--rv-radius-xl);
+  --backdrop-opacity: 0.4;
+}
+
+ion-modal::part(content) {
+  backdrop-filter: blur(var(--rv-blur-lg)) saturate(var(--rv-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--rv-blur-lg)) saturate(var(--rv-glass-saturate));
+  border: 1px solid var(--rv-border-glass);
+}
+
+ion-toast {
+  --background: var(--rv-surface-glass-strong);
+  --color: var(--rv-text-primary);
+  --border-radius: var(--rv-radius-md);
+  --box-shadow: var(--rv-shadow-lg);
+}
+
+ion-alert {
+  --background: var(--rv-surface-solid);
+}
+
+ion-toggle {
+  --track-background-checked: var(--rv-color-primary);
+}

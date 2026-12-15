@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Routiva</string>
+    <string name="title_activity_main">Routiva</string>
+    <string name="package_name">app.routiva.mobile</string>
+    <string name="custom_url_scheme">app.routiva.mobile</string>
+</resources>

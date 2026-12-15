@@ -1,0 +1,67 @@
+// Shared style building blocks. Use these instead of repeating declarations.
+
+@mixin glass($strength: 'regular') {
+  @if $strength == 'strong' {
+    background: var(--rv-surface-glass-strong);
+  } @else {
+    background: var(--rv-surface-glass);
+  }
+  border: 1px solid var(--rv-border-glass);
+  box-shadow: var(--rv-shadow-md), var(--rv-highlight-inner);
+  backdrop-filter: blur(var(--rv-blur-md)) saturate(var(--rv-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--rv-blur-md)) saturate(var(--rv-glass-saturate));
+
+  // Fallback where backdrop-filter is unavailable: solid enough to stay readable.
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--rv-surface-solid);
+  }
+}
+
+@mixin pressable {
+  transition:
+    transform var(--rv-duration-micro) var(--rv-ease-standard),
+    box-shadow var(--rv-duration-micro) var(--rv-ease-standard);
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--rv-color-primary);
+    outline-offset: 3px;
+  }
+}
+
+@mixin reset-button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin text-eyebrow {
+  font-size: var(--rv-font-size-xs);
+  font-weight: var(--rv-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rv-text-muted);
+}

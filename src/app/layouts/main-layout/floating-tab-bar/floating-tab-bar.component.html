@@ -1,0 +1,19 @@
+<nav class="tab-bar" aria-label="Main">
+  <span
+    class="tab-bar__indicator"
+    aria-hidden="true"
+    [style.--rv-active-index]="activeIndex()"
+    [style.--rv-tab-count]="tabs.length"
+  ></span>
+  @for (tab of tabs; track tab.path; let index = $index) {
+    <a
+      class="tab"
+      [class.tab--active]="index === activeIndex()"
+      [routerLink]="['/tabs', tab.path]"
+      [attr.aria-current]="index === activeIndex() ? 'page' : null"
+    >
+      <ion-icon class="tab__icon" [name]="index === activeIndex() ? tab.activeIcon : tab.icon" aria-hidden="true" />
+      <span class="tab__label">{{ tab.label }}</span>
+    </a>
+  }
+</nav>

@@ -1,0 +1,39 @@
+@use 'tokens/mixins' as rv;
+
+.config-error {
+  display: grid;
+  place-content: center;
+  gap: var(--rv-space-3);
+  min-height: 100dvh;
+  padding: var(--rv-space-8);
+  text-align: center;
+
+  h1 {
+    font-size: var(--rv-font-size-2xl);
+  }
+
+  p {
+    color: var(--rv-text-secondary);
+  }
+}
+
+.config-error__hint {
+  font-size: var(--rv-font-size-sm);
+}
+
+.dev-badge {
+  @include rv.glass('strong');
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + var(--rv-space-1));
+  left: 50%;
+  z-index: var(--rv-z-toast);
+  transform: translateX(-50%);
+  padding: 2px var(--rv-space-3);
+  border-radius: var(--rv-radius-pill);
+  font-size: 10px;
+  font-weight: var(--rv-font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rv-color-warning);
+  pointer-events: none;
+}

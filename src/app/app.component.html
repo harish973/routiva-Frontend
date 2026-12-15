@@ -1,0 +1,17 @@
+<ion-app>
+  @if (configurationError) {
+    <main class="config-error" role="alert">
+      <h1>Routiva can’t start</h1>
+      <p>{{ configurationError }}</p>
+      <p class="config-error__hint">This build needs to be reconfigured by the development team.</p>
+    </main>
+  } @else {
+    @if (developmentMode) {
+      <div class="dev-badge" role="status" aria-label="Development mode: data stays on this device">Development mode</div>
+    }
+    <ion-router-outlet />
+    @if (auth.isAuthenticated()) {
+      <app-achievement-celebration />
+    }
+  }
+</ion-app>
